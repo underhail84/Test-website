@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Utility Dashboard</title>
+        <script src="https://cdn.tailwindcss.com"></script>
+    </head>
+    <body class="bg-gray-100 font-sans">
+        <div class="flex">
+            <!-- Sidebar Navigation -->
+            <aside class="w-64 bg-white shadow-md p-4 h-screen sticky top-0">
+                <h2 class="text-lg font-bold mb-4">Utility Dashboard</h2>
+                <ul class="space-y-2">
+                    <li>
+                        <a
+                            href="#"
+                            id="tab-dashboard"
+                            class="block px-4 py-2 rounded hover:bg-gray-200"
+                            >Dashboard</a
+                        >
+                    </li>
+                    <li>
+                        <a
+                            href="#"
+                            id="tab-analytics"
+                            class="block px-4 py-2 rounded hover:bg-gray-200"
+                            >Analytics Hub</a
+                        >
+                    </li>
+                    <li>
+                        <a
+                            href="#"
+                            id="tab-engine"
+                            class="block px-4 py-2 rounded hover:bg-gray-200"
+                            >Utility Engine</a
+                        >
+                    </li>
+                    <li>
+                        <a
+                            href="#"
+                            id="tab-docs"
+                            class="block px-4 py-2 rounded hover:bg-gray-200"
+                            >Documentation</a
+                        >
+                    </li>
+                    <li>
+                        <a
+                            href="#"
+                            id="tab-settings"
+                            class="block px-4 py-2 rounded hover:bg-gray-200"
+                            >Settings</a
+                        >
+                    </li>
+                </ul>
+            </aside>
+
+            <!-- Main Content Area -->
+            <main class="flex-1 p-8">
+                <div id="content-area"></div>
+            </main>
+        </div>
+
+        <script>
+            // Function to load content based on the selected tab
+            function loadTabContent(tabId) {
+                const contentArea = document.getElementById("content-area");
+                contentArea.innerHTML = "";
+
+                switch (tabId) {
+                    case "tab-dashboard":
+                        contentArea.innerHTML = `
+                        <h1 class="text-2xl font-bold">Dashboard</h1>
+                        <p>Welcome back! Here's your system overview.</p>
+                        <div class="mt-4 p-4 bg-white shadow-md rounded">
+                            <h2 class="text-lg">System Metrics</h2>
+                            <ul class="list-disc ml-6 mt-2">
+                                <li>Uptime: ${new Date().toLocaleTimeString()}</li>
+                                <li>Active Users: 123</li>
+                            </ul>
+                        </div>
+                    `;
+                        break;
+                    case "tab-analytics":
+                        contentArea.innerHTML = `
+                        <h1 class="text-2xl font-bold">Analytics Hub</h1>
+                        <p>This is where you can view system activity.</p>
+                        <table class="mt-4 w-full border-collapse">
+                            <thead class="bg-gray-50">
+                                <tr>
+                                    <th class="px-4 py-2 text-left">Activity Type</th>
+                                    <th class="px-4 py-2 text-right">Count</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="border px-4 py-2">Logins</td>
+                                    <td class="border px-4 py-2 text-right">1,056</td>
+                                </tr>
+                                <tr>
+                                    <td class="border px-4 py-2">File Uploads</td>
+                                    <td class="border px-4 py-2 text-right">87</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    `;
+                        break;
+                    case "tab-engine":
+                        contentArea.innerHTML = `
+                        <h1 class="text-2xl font-bold">Utility Engine</h1>
+                        <p>Upload your files here for processing.</p>
+                        <div class="mt-4">
+                            <input type="file" id="upload-input" class="bg-white border p-2 rounded w-full">
+                            <button id="submit-btn" class="bg-blue-500 text-white px-4 py-2 mt-2 rounded">Submit</button>
+                        </div>
+                    `;
+                        break;
+                    case "tab-docs":
+                        contentArea.innerHTML = `
+                        <h1 class="text-2xl font-bold">Documentation</h1>
+                        <p>This section contains all system documentation.</p>
+                        <blockquote class="mt-4 p-4 bg-gray-100 rounded">
+                            The Utility Dashboard is designed to simplify your day-to-day operations.
+                        </blockquote>
+                    `;
+                        break;
+                    case "tab-settings":
+                        contentArea.innerHTML = `
+                        <h1 class="text-2xl font-bold">Settings</h1>
+                        <p>Configure system settings here.</p>
+                        <div class="mt-4 p-4 bg-white shadow-md rounded">
+                            <label for="api-key" class="block mb-2">API Key:</label>
+                            <input type="text" id="api-key" class="bg-gray-100 border p-2 w-full">
+                            <button class="bg-green-500 text-white px-4 py-2 mt-2 rounded">Save</button>
+                        </div>
+                    `;
+                        break;
+                    default:
+                        contentArea.innerHTML = "<p>Unknown tab selected.</p>";
+                }
+            }
+
+            // Add event listeners to navigation links
+            document
+                .getElementById("tab-dashboard")
+                .addEventListener("click", (e) => {
+                    e.preventDefault();
+                    loadTabContent("tab-dashboard");
+                });
+
+            document
+                .getElementById("tab-analytics")
+                .addEventListener("click", (e) => {
+                    e.preventDefault();
+                    loadTabContent("tab-analytics");
+                });
+
+            document
+                .getElementById("tab-engine")
+                .addEventListener("click", (e) => {
+                    e.preventDefault();
+                    loadTabContent("tab-engine");
+                });
+
+            document
+                .getElementById("tab-docs")
+                .addEventListener("click", (e) => {
+                    e.preventDefault();
+                    loadTabContent("tab-docs");
+                });
+
+            document
+                .getElementById("tab-settings")
+                .addEventListener("click", (e) => {
+                    e.preventDefault();
+                    loadTabContent("tab-settings");
+                });
+
+            // Default to loading the Dashboard tab on page load
+            window.addEventListener("load", () => {
+                loadTabContent("tab-dashboard");
+            });
+        </script>
+    </body>
+</html>
